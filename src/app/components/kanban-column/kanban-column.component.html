@@ -1,0 +1,23 @@
+<div class="kanban-column" 
+     [class.drag-over]="isDragOver"
+     (dragover)="onDragOver($event)"
+     (dragleave)="onDragLeave($event)"
+     (drop)="onDrop($event)">
+  
+  <div class="column-header">
+    <h3 class="column-title">{{ title() }}</h3>
+    <span class="task-count">{{ tasks().length }}</span>
+  </div>
+
+  <div class="task-list">
+    @for (task of tasks(); track task.id) {
+      <app-task-card 
+        [task]="task"
+        (deleted)="taskDeleted.emit($event)"
+        (completed)="taskCompleted.emit($event)">
+      </app-task-card>
+    } @empty {
+      <div class="empty-state">No tasks here</div>
+    }
+  </div>
+</div>

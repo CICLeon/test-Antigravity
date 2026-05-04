@@ -1,0 +1,25 @@
+<div class="stats-container">
+  <div class="stat-card pending">
+    <div class="stat-icon">🕒</div>
+    <div class="stat-info">
+      <span class="stat-value">{{ pendingCount() }}</span>
+      <span class="stat-label">Pending / In Progress</span>
+    </div>
+  </div>
+  
+  <div class="stat-card completed">
+    <div class="stat-icon">✅</div>
+    <div class="stat-info">
+      <span class="stat-value">{{ completedCount() }}</span>
+      <span class="stat-label">Completed</span>
+    </div>
+  </div>
+
+  <div class="stat-card total">
+    <div class="stat-icon">📊</div>
+    <div class="stat-info">
+      <span class="stat-value">{{ totalCount() }}</span>
+      <span class="stat-label">Total Tasks</span>
+    </div>
+  </div>
+</div>

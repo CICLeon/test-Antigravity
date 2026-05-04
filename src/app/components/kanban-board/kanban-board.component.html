@@ -1,0 +1,43 @@
+<div class="kanban-container">
+  <header class="kanban-header">
+    <h1>Task Manager</h1>
+    <p>Manage your tasks efficiently with our intuitive Kanban board.</p>
+  </header>
+
+  <app-task-stats 
+    [pendingCount]="pendingCount()" 
+    [completedCount]="completedCount()"
+    [totalCount]="totalCount()">
+  </app-task-stats>
+
+  <app-task-form (taskAdded)="onTaskAdded($event)"></app-task-form>
+
+  <div class="kanban-board">
+    <app-kanban-column 
+      title="To Do" 
+      status="pending" 
+      [tasks]="pendingTasks()"
+      (taskMoved)="onTaskMoved($event)"
+      (taskDeleted)="onTaskDeleted($event)"
+      (taskCompleted)="onTaskCompleted($event)">
+    </app-kanban-column>
+
+    <app-kanban-column 
+      title="In Progress" 
+      status="in-progress" 
+      [tasks]="inProgressTasks()"
+      (taskMoved)="onTaskMoved($event)"
+      (taskDeleted)="onTaskDeleted($event)"
+      (taskCompleted)="onTaskCompleted($event)">
+    </app-kanban-column>
+
+    <app-kanban-column 
+      title="Done" 
+      status="completed" 
+      [tasks]="completedTasks()"
+      (taskMoved)="onTaskMoved($event)"
+      (taskDeleted)="onTaskDeleted($event)"
+      (taskCompleted)="onTaskCompleted($event)">
+    </app-kanban-column>
+  </div>
+</div>
